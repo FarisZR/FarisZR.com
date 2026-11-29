@@ -1,1 +1,1 @@
-/en/* /:splat 301
+# Legacy /en/* redirects are managed by a Cloudflare Redirect Rule, excluding /en/sitemap.xml.
