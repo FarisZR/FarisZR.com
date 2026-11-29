@@ -29,13 +29,15 @@ links:
 
 ## Knocker, a knock-based access control service for your homelab
 
-[![](https://github.com/FarisZR/knocker/raw/main/assets/knocker-banner.webp)](https://github.com/FarisZR/knocker)
+[![](https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43)](https://github.com/FarisZR/knocker)
 
 Knocker is a self-hosted, knock-based access control service for homelabs. An authenticated request temporarily whitelists your IP, letting you keep services private without requiring a VPN client on every device.
 
 It can protect HTTP services through a reverse proxy such as Caddy, or enforce access at the firewall level through its FirewallD integration. It also supports IPv4 and IPv6, configurable per-key TTLs, remote IP/CIDR whitelisting, and clients for the web, CLI, GNOME, and Android.
 
 [Here's my launch blog post about it](https://fariszr.com/knocker-access-your-homelab-without-vpn/).
+
+[Now with a native android client](https://play.google.com/store/apps/details?id=com.fariszr.knocker)
 
 ## DualMate
 

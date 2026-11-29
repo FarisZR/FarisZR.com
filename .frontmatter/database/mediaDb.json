@@ -1,1 +1,15 @@
-{"content":{"categories":{"guides":{}},"post":{"flatpak-dark-mode-fix":{},"mega-cmd-syncing-docker-setup":{}}},"static":{},"assets":{"images":{}}}
+{
+  "assets": {
+    "images": {}
+  },
+  "content": {
+    "categories": {
+      "guides": {}
+    },
+    "post": {
+      "flatpak-dark-mode-fix": {},
+      "mega-cmd-syncing-docker-setup": {}
+    }
+  },
+  "static": {}
+}
