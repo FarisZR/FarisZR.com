@@ -29,13 +29,15 @@ links:
 
 ## Knocker، نظام تحكم بالوصول  " لخدمات الـ Homelab
 
-[![](https://github.com/FarisZR/knocker/raw/main/assets/knocker-banner.webp)](https://github.com/FarisZR/knocker)
+[![](https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43)](https://github.com/FarisZR/knocker)
 
 Knocker خدمة مستضافة ذاتيًا للتحكم بالوصول إلى خدمات الـ Homelab. يكفي إرسال طلب موثّق ليُضاف عنوان IP الخاص بك مؤقتًا إلى القائمة البيضاء، مما يسمح بإبقاء الخدمات خاصة من دون الحاجة إلى تشغيل VPN على كل جهاز.
 
 يمكن استخدامه لحماية خدمات HTTP عبر Reverse Proxy مثل Caddy، أو لفرض التحكم بالوصول على مستوى الجدار الناري من خلال تكامل FirewallD. كما يدعم IPv4 وIPv6، وفترات صلاحية TTL مختلفة لكل مفتاح، وإضافة عناوين IP أو شبكات CIDR عن بُعد، بالإضافة إلى عملاء للويب وسطر الأوامر وGNOME وأندرويد.
 
 [كتبت تدوينة إطلاق تشرح المشروع وفكرته بالتفصيل](https://fariszr.com/knocker-access-your-homelab-without-vpn/).
+
+[مع تطبيق الان متوفر على Google Play](https://play.google.com/store/apps/details?id=com.fariszr.knocker)
 
 ## DualMate
 
