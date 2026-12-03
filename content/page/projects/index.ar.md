@@ -27,6 +27,15 @@ links:
     website: https://github.com/FarisZR/moodle-cloud-sync
 ---
 
+## HarnessMark, اختبرت 6 نماذج في 4 Harness, لاجد الافضل
+
+[![HarnessMark نتائج|](harnessmark.webp)](https://fariszr.com/benchmarks/?utm_content=projects-photo)
+
+HarnessMark كان اول مشروع بحثي في الجامعة, ومن اكبر المشاريع التي عملت عليها.
+اكثر من $2500 لاختبار سته نماذج, تشمل Opus 5.5 و GPT 6.2 Sol على اربعة Harness, لاجد افضل واحد وتاثيرهم على اداء النماذج.
+
+[FarisZR.com/benchmarks](https://fariszr.com/benchmarks/?utm_content=projects)
+
 ## Knocker، نظام تحكم بالوصول  " لخدمات الـ Homelab
 
 [![](https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43)](https://github.com/FarisZR/knocker)
