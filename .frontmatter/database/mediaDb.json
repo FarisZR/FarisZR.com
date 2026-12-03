@@ -6,6 +6,9 @@
     "categories": {
       "guides": {}
     },
+    "page": {
+      "projects": {}
+    },
     "post": {
       "flatpak-dark-mode-fix": {},
       "mega-cmd-syncing-docker-setup": {}

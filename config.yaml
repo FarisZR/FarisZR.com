@@ -42,29 +42,36 @@ languages:
 
         - identifier: projects
           name: My Projects
-          url: /projects/
+          url: /projects
           weight: 2
           params:
             icon: grid
 
         - identifier: about
           name: About
-          url: /about/
+          url: /about
           weight: 3
           params:
             icon: user
 
+        - identifier: harnessmark
+          name: HarnessMark
+          url: https://fariszr.com/benchmarks/?utm_medium=nav
+          weight: 4
+          params:
+            icon: chart-bar
+
         - identifier: search
           name: Search
-          url: /search/
-          weight: 4
+          url: /search
+          weight: 5
           params:
             icon: search
 
         - identifier: archives
           name: Archives
-          url: /archives/
-          weight: 5
+          url: /archives
+          weight: 6
           params:
             icon: archives
 
@@ -125,36 +132,43 @@ languages:
       main:
         - identifier: home
           name: الرئيسية
-          url: /ar/
+          url: /ar
           weight: 1
           params:
             icon: home
 
         - identifier: projects
           name: مشاريعي
-          url: /ar/projects/
+          url: /ar/projects
           weight: 2
           params:
             icon: grid
 
         - identifier: about
           name: عني
-          url: /ar/about/
+          url: /ar/about
           weight: 3
           params:
             icon: user
 
+        - identifier: harnessmark
+          name: HarnessMark
+          url: https://fariszr.com/benchmarks/?utm_medium=nav
+          weight: 4
+          params:
+            icon: chart-bar
+
         - identifier: Archives
           name: الأرشيف
-          url: /ar/archives/
-          weight: 4
+          url: /ar/archives
+          weight: 5
           params:
             icon: archives
 
         - identifier: search
           name: بحث
-          url: /ar/search/
-          weight: 5
+          url: /ar/search
+          weight: 6
           params:
             icon: search
 

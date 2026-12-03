@@ -27,6 +27,15 @@ links:
     website: https://github.com/FarisZR/moodle-cloud-sync
 ---
 
+## HarnessMark, testing 6 models in 4 harness to find the best one
+
+[![HarnessMark results](harnessmark.webp)](https://fariszr.com/benchmarks/?utm_content=projects-photo)
+
+HarnessMark was my first university research project, it's also the biggest project i worked on till now, with over $2500 spent on it in total.
+
+I tested six models, including Claude Opus 5.5 and GPT 6.2 Sol, the frontier models at the time, across four harnesses to see the effects of using different harnesses across multiple models.
+
+[FarisZR.com/benchmarks](https://fariszr.com/benchmarks/?utm_content=projects)
 ## Knocker, a knock-based access control service for your homelab
 
 [![](https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43)](https://github.com/FarisZR/knocker)
