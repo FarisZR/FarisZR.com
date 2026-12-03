@@ -291,13 +291,6 @@ params:
     content:
       enabled: true
 
-imaging:
-  # Global default encoding quality Hugo uses when generating images (0-100).
-  # Higher values reduce compression artifacts; set to 90-95 for better quality.
-  quality: 92
-  # A good resampling filter; Lanczos gives sharper results when resizing.
-  resampleFilter: Lanczos
-
   comments:
       enabled: true
       provider: giscus
@@ -312,6 +305,13 @@ imaging:
         darkTheme: dark
         reactionsEnabled: 1
         emitMetadata: 0
+
+imaging:
+  # Global default encoding quality Hugo uses when generating images (0-100).
+  # Higher values reduce compression artifacts; set to 90-95 for better quality.
+  quality: 92
+  # A good resampling filter; Lanczos gives sharper results when resizing.
+  resampleFilter: Lanczos
 
 related:
   includeNewer: true
