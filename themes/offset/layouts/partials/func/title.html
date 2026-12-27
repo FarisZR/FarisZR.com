@@ -1,0 +1,13 @@
+{{- /* The document title. The comments are matched to a post by this title, so posts use theirs alone. */ -}}
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+    {{- $title = .Site.Title -}}
+    {{- $pager := partial "func/pager.html" . -}}
+    {{- if $pager.HasPrev }}{{ $title = printf "%d - %s" $pager.PageNumber .Site.Title }}{{ end -}}
+{{- else if eq .Kind "term" -}}
+    {{- $title = printf "%s: %s" (title .Data.Singular) .Title -}}
+    {{- $pager := partial "func/pager.html" . -}}
+    {{- if $pager.HasPrev }}{{ $title = printf "%s - %d" $title $pager.PageNumber }}{{ end -}}
+    {{- $title = printf "%s - %s" $title .Site.Title -}}
+{{- end -}}
+{{- return $title -}}

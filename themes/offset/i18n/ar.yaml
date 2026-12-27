@@ -1,0 +1,29 @@
+search: بحث
+searchPlaceholder: اكتب...
+results:
+  one: نتيجة واحدة
+  other: "{{ .Count }} نتيجة"
+noResults: لا توجد نتائج
+categories: التصنيفات
+tags: الوسوم
+termDescription: "مواضيع عن {{ .Topic }} على {{ .Site }}"
+archives: الأرشيف
+contents: المحتويات
+related: مواضيع ذات صلة
+updated: آخر تحديث
+readingTime:
+  one: دقيقة قراءة
+  two: دقيقتا قراءة
+  few: "{{ .Count }} دقائق قراءة"
+  other: "{{ .Count }} دقيقة قراءة"
+pages:
+  one: صفحة واحدة
+  two: صفحتان
+  few: "{{ .Count }} صفحات"
+  other: "{{ .Count }} صفحة"
+darkMode: الوضع الداكن
+notFound: الصفحة غير موجودة
+notFoundText: قد تجد ما تبحث عنه هنا.
+copy: نسخ
+copied: تم النسخ
+close: إغلاق

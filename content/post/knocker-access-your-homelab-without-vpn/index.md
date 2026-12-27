@@ -22,7 +22,7 @@ I have a homelab, but accessing it from outside my home network was always a pai
 It's a knock-based access control service for your homelab that actually works with mobile apps, with clients on most platforms used by homelabbers.
 
 <!-- markdownlint-disable MD033 -->
-{{< video src="knocker-video.webm" autoplay="true" poster="./.png" >}}
+{{< video src="knocker-video.webm" autoplay="true" >}}
 <!-- markdownlint-enable MD033 -->
 
 ## How does it work?
@@ -186,7 +186,7 @@ sequenceDiagram
 ```
 
 <!-- markdownlint-disable MD033 -->
-{{< video src="firewall-demo.webm" autoplay="true" poster="./.png" >}}
+{{< video src="firewall-demo.webm" autoplay="true" >}}
 <!-- markdownlint-enable MD033 -->
 
 There is a caveat, though: **exposed bridge Docker ports will still bypass these rules.**

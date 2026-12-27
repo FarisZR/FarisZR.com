@@ -1,0 +1,4 @@
+{{- /* giscus. The settings are the ones from giscus.app, and js/main.js keeps the theme in step with the page. */ -}}
+{{- with .Site.Params.comments.giscus }}
+<section class="comments" data-repo="{{ .repo }}" data-repo-id="{{ .repoID }}" data-category="{{ .category }}" data-category-id="{{ .categoryID }}" data-mapping="{{ .mapping | default `title` }}" data-reactions-enabled="{{ .reactionsEnabled | default 1 }}" data-emit-metadata="0" data-input-position="top" data-lang="{{ .lang | default `en` }}" data-light="{{ .lightTheme | default `noborder_light` }}" data-dark="{{ .darkTheme | default `noborder_gray` }}"></section>
+{{- end }}

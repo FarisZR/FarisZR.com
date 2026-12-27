@@ -1,0 +1,17 @@
+{{ printf `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{{- /* Only addresses worth indexing: not the search page, nor posts whose original is on another site */ -}}
+{{- range .Data.Pages }}{{ if and .Permalink (ne .Layout "search") (ne .Kind "404") (not .Params.canonicalurl) (not .Params.hidden) }}
+    <url>
+        <loc>{{ .Permalink }}</loc>
+        {{- if not .Lastmod.IsZero }}
+        <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+        {{- end }}
+        {{- with partial "func/versions.html" . }}{{ range . }}
+        <xhtml:link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}"/>
+        {{- end }}
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ (index . 0).Permalink }}"/>
+        {{- end }}
+    </url>
+{{- end }}{{ end }}
+</urlset>

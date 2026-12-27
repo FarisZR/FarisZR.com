@@ -1,0 +1,6 @@
+<div class="meta">
+    {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format `2006-01-02T15:04:05Z07:00` }}">{{ .Date | time.Format .Site.Params.dateFormat }}</time>{{ end }}
+    <span>{{ T "readingTime" .ReadingTime }}</span>
+    {{ range .Translations }}<a lang="{{ .Language.Lang }}" href="{{ .RelPermalink }}">{{ .Site.Params.label | default .Language.Lang }}</a>{{ end }}
+</div>

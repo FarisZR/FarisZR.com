@@ -1,0 +1,5 @@
+{{- /* The search or archives page of this language: dict "page" . "layout" "search" */ -}}
+{{- $found := false -}}
+{{- $layout := .layout -}}
+{{- range .page.Site.RegularPages }}{{ if eq .Layout $layout }}{{ $found = . }}{{ end }}{{ end -}}
+{{- return $found -}}

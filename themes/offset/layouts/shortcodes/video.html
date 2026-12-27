@@ -1,0 +1,2 @@
+{{- $src := .Get "src" | default (.Get 0) -}}
+<video controls src="{{ $src }}"{{ with .Get "poster" }} poster="{{ . }}"{{ end }}{{ if .Get "autoplay" }} autoplay{{ end }}><a href="{{ $src }}">{{ $src }}</a></video>

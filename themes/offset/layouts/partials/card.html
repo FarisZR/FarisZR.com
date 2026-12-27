@@ -1,0 +1,13 @@
+{{- /* A post on the home page: dict "page" . "eager" true. */ -}}
+{{- $eager := .eager -}}
+{{- with .page -}}
+{{- $cover := partial "func/cover.html" . -}}
+<article class="card">
+    {{ if $cover.url }}
+    <div class="card-cover">{{ partial "cover-image.html" (dict "cover" $cover "widths" (slice 800 1600) "sizes" "(max-width: 800px) 100vw, 780px" "lazy" (not $eager)) }}</div>
+    {{ end }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ partial "meta.html" . }}
+</article>
+{{- end -}}

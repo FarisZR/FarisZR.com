@@ -2,6 +2,7 @@
 title: About
 slug: "about"
 comments: false
+profile: true
 ---
 
 Hi, I am Faris, passionate about Free and Open source software, and Cloud computing.

@@ -1,0 +1,13 @@
+{{ define "top" }}
+    {{- $pager := partial "func/pager.html" . }}
+    <header class="title">
+        {{ if eq .Kind "term" }}<p class="kicker">{{ .Parent.Title }}</p>{{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+        <div class="meta"><span>{{ T "pages" $pager.TotalNumberOfElements }}</span></div>
+    </header>
+{{ end }}
+{{ define "main" }}
+    <section class="rows">{{ range (partial "func/pager.html" .).Pages }}{{ partial "row.html" (dict "page" . "level" 2) }}{{ end }}</section>
+    {{ partial "pagination.html" . }}
+{{ end }}

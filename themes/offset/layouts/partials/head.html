@@ -1,0 +1,58 @@
+{{- $title := partial "func/title.html" . -}}
+{{- $description := partial "func/description.html" . -}}
+{{- $image := partial "func/cover.html" . -}}
+{{- /* Older pages of a list have an address of their own */ -}}
+{{- $url := .Permalink }}{{ $first := true -}}
+{{- if and (not .IsPage) (ne .Kind "404") }}{{ with partial "func/pager.html" . }}{{ if .HasPrev }}{{ $url = .URL | absURL }}{{ $first = false }}{{ end }}{{ end }}{{ end -}}
+{{- $share := $image.url -}}
+{{- if not $share }}{{ with .Site.Params.shareImage }}{{ with resources.Get . }}{{ $share = .Permalink }}{{ end }}{{ end }}{{ end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ .Site.Title }}">
+<meta name="robots" content="{{ if eq .Layout `search` }}noindex, follow{{ else }}max-image-preview:large{{ end }}">
+{{ with .Keywords }}<meta name="keywords" content="{{ delimit . `, ` }}">{{ end }}
+<link rel="canonical" href="{{ .Params.canonicalurl | default $url }}">
+{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}">
+{{ end -}}
+{{ if and $first (ne .Kind "404") }}{{ with partial "func/versions.html" . }}{{ range . }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end }}<link rel="alternate" hreflang="x-default" href="{{ (index . 0).Permalink }}">
+{{ end }}{{ end -}}
+{{ with .Site.Params.favicon }}<link rel="icon" href="{{ . }}">{{ end }}
+
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ cond .IsPage `article` `website` }}">
+{{ if .IsPage -}}
+<meta property="article:section" content="{{ .Section | title }}">
+{{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">
+{{ end -}}
+{{ if not .Date.IsZero }}<meta property="article:published_time" content="{{ .Date.Format `2006-01-02T15:04:05-07:00` }}">{{ end }}
+{{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format `2006-01-02T15:04:05-07:00` }}">{{ end }}
+{{ end -}}
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{ with .Site.Params.twitter }}<meta name="twitter:site" content="@{{ . }}">
+<meta name="twitter:creator" content="@{{ . }}">{{ end }}
+{{ with $share }}<meta property="og:image" content="{{ . }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ . }}">{{ end }}
+
+<script>
+    /* Before the first paint, so a dark page never flashes white. */
+    (function (saved) {
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.scheme = dark ? "dark" : "light";
+    })(localStorage.getItem("scheme"));
+</script>
+{{ $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="preload" href="{{ `fonts/SchibstedGrotesk.woff2` | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $js := resources.Get "js/main.js" | minify | fingerprint -}}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ if eq .Layout "search" }}{{ with .OutputFormats.Get "json" }}<link rel="preload" href="{{ .RelPermalink }}" as="fetch" crossorigin="anonymous">{{ end }}{{ end }}
+{{ partial "structured-data.html" (dict "page" . "description" $description "image" $share) }}
+{{ partial "hooks/head-end.html" . }}

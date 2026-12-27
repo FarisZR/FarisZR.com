@@ -1,0 +1,8 @@
+{{- /* js/main.js draws the mermaid diagrams and only then loads the library. */ -}}
+{{- if eq (lower .Type) "mermaid" -}}
+<div class="mermaid" data-src="{{ `js/mermaid.min.js` | relURL }}"><pre hidden>{{ .Inner }}</pre></div>
+{{- else if .Type -}}
+{{ (transform.HighlightCodeBlock .).Wrapped }}
+{{- else -}}
+<pre><code>{{ .Inner }}</code></pre>
+{{- end -}}

@@ -1,0 +1,9 @@
+{{- /* The `image` of a page as { url, resource }. An image outside the page bundle has a url and no resource. */ -}}
+{{- $cover := dict -}}
+{{- with .Params.image -}}
+    {{- $cover = dict "url" (absURL .) -}}
+    {{- with $.Resources.GetMatch . -}}
+        {{- $cover = dict "url" .Permalink "resource" . -}}
+    {{- end -}}
+{{- end -}}
+{{- return $cover -}}

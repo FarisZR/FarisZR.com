@@ -1,0 +1,2 @@
+{{- /* An image with a height: img src="shot.webp" alt="Caption" height="70vh" class="extra" */ -}}
+{{ partial "figure.html" (dict "page" .Page "src" (.Get "src" | default (.Get 0)) "alt" (.Get "alt") "height" (.Get "height") "class" (.Get "class")) }}

@@ -1,0 +1,22 @@
+{{- /* Search and everything written so far: beside the posts on the home page, at the end of every page. */ -}}
+{{- with partial "func/page-with-layout.html" (dict "page" . "layout" "search") }}{{ if ne . $ }}
+<form action="{{ .RelPermalink }}" class="find">
+    <label><span class="sr-only">{{ T "search" }}</span><input type="search" name="keyword" required placeholder="{{ T `searchPlaceholder` }}"></label>
+    <button title="{{ T `search` }}" aria-label="{{ T `search` }}">{{ partial "icon.html" "search" }}</button>
+</form>
+{{ end }}{{ end }}
+<div class="index">
+    {{ range $name := slice "categories" "tags" }}{{ with index $.Site.Taxonomies $name }}
+    <section>
+        <h2>{{ T $name }}</h2>
+        <p>{{ range first 10 .ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> {{ end }}</p>
+    </section>
+    {{ end }}{{ end }}
+    {{ with partial "func/page-with-layout.html" (dict "page" . "layout" "archives") }}
+    <section>
+        <h2>{{ T "archives" }}</h2>
+        {{ $archives := .RelPermalink }}
+        <p>{{ range (partial "func/posts.html" .).GroupByDate "2006" }}<a href="{{ $archives }}#{{ .Key }}">{{ .Key }} <span class="count">{{ len .Pages }}</span></a> {{ end }}</p>
+    </section>
+    {{ end }}
+</div>
