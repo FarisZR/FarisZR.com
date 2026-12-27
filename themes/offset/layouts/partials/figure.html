@@ -1,0 +1,9 @@
+{{- /* An image in a post: dict "page" "src" "alt" "height" "class".
+       One from the page bundle gets smaller copies and opens in full when clicked. An alt text pasted from Discourse ends in "|690x388"; that one is not a caption. */ -}}
+{{- $style := "" }}{{ with .height }}{{ $style = printf "max-height: %s; width: auto" . }}{{ end -}}
+{{- $alt := .alt | default "" | replaceRE `\|\d+x\d+$` "" -}}
+{{- $caption := cond (eq $alt (.alt | default "")) $alt "" -}}
+<figure{{ with .class }} class="{{ . }}"{{ end }}>
+    {{ with partial "image.html" (dict "page" .page "src" .src "alt" $alt "style" $style) }}{{ if .full }}<a class="zoom" href="{{ .full }}">{{ .html }}</a>{{ else }}{{ .html }}{{ end }}{{ end }}
+    {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

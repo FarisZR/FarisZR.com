@@ -1,79 +1,48 @@
 baseURL: https://fariszr.com
 title: FarisZR
 
-module:
-  # uncomment line below for temporary local development of module
-  # replacements: "github.com/CaiJimmy/hugo-theme-stack/v3 -> ../../hugo-theme-stack"
-  imports:
-    - path: overrides
-      disable: false
-    - path: github.com/FarisZR/Hugo-stack-no-cdn
-      disable: false
-    - path: github.com/CaiJimmy/hugo-theme-stack/v3
-      disable: false
+theme: offset
 
 DefaultContentLanguage: en
 
 languages:
   en:
-    languageName: English
-    languageCode: en-us
     weight: 1
     params:
+      label: English
+      dateFormat: Jan 02, 2006
       description: Personal blog!, I write about tech, infrastructure and the occasional personal opinion.
-      sidebar:
-        subtitle: working on aosus.org,
-          Founder of ARhackintosh.
-          If you want change, be the first one to do it.
-        avatar:
-          local: true
-          src: images/profile.webp
-      author:
-        name: FarisZR
-      copyright: All rights reserved
     menu:
       main:
         - identifier: home
           name: Home
           url: /
           weight: 1
-          params:
-            icon: home
 
         - identifier: projects
           name: My Projects
           url: /projects
           weight: 2
-          params:
-            icon: grid
 
         - identifier: about
           name: About
           url: /about
           weight: 3
-          params:
-            icon: user
 
         - identifier: harnessmark
           name: HarnessMark
           url: https://fariszr.com/benchmarks/?utm_medium=nav
           weight: 4
-          params:
-            icon: chart-bar
 
         - identifier: search
           name: Search
           url: /search
           weight: 5
-          params:
-            icon: search
 
         - identifier: archives
           name: Archives
           url: /archives
           weight: 6
-          params:
-            icon: archives
 
       social:
         - identifier: twitter
@@ -81,14 +50,14 @@ languages:
           url: https://twitter.com/fareszr
           weight: 1
           params:
-            icon: brand-twitter
+            icon: twitter
 
         - identifier: github
           name: GitHub
           url: https://github.com/FarisZR
           weight: 2
           params:
-            icon: brand-github
+            icon: github
 
         - identifier: Linkedin
           name: Linkedin
@@ -112,65 +81,42 @@ languages:
             icon: rss
 
   ar:
-    languagedirection: rtl
-    languageName: العربية
-    languageCode: ar-sa
     weight: 2
     params:
+      label: العربية
+      dateFormat: 2 January 2006
       description: مدونتي, انشر فيها مواضيع عن التقنية والبنية التحتية, بالاضافة الى ارائي الشخصية. 
-      sidebar:
-        subtitle: اعمل على مجتمع أسس,
-          مؤسس هاكنتوش بالعربي.
-          اذا كنت تريد التغيير، فكن اول مساهم فيه.
-        avatar:
-          local: true
-          src: images/profile.webp
-      author:
-        name: FarisZR
-      copyright: كافة الحقوق محفوظة
     menu:
       main:
         - identifier: home
           name: الرئيسية
           url: /ar
           weight: 1
-          params:
-            icon: home
 
         - identifier: projects
           name: مشاريعي
           url: /ar/projects
           weight: 2
-          params:
-            icon: grid
 
         - identifier: about
           name: عني
           url: /ar/about
           weight: 3
-          params:
-            icon: user
 
         - identifier: harnessmark
           name: HarnessMark
           url: https://fariszr.com/benchmarks/?utm_medium=nav
           weight: 4
-          params:
-            icon: chart-bar
 
         - identifier: Archives
           name: الأرشيف
           url: /ar/archives
           weight: 5
-          params:
-            icon: archives
 
         - identifier: search
           name: بحث
           url: /ar/search
           weight: 6
-          params:
-            icon: search
 
       social:
         - identifier: twitter
@@ -178,14 +124,14 @@ languages:
           url: https://twitter.com/fareszr
           weight: 1
           params:
-            icon: brand-twitter
+            icon: twitter
 
         - identifier: github
           name: GitHub
           url: https://github.com/FarisZR
           weight: 2
           params:
-            icon: brand-github
+            icon: github
 
         - identifier: Linkedin
           name: Linkedin
@@ -227,84 +173,27 @@ permalinks:
 params:
   mainSections:
     - post
-  featuredImageField: image
   rssFullContent: true
+
   favicon: /favicon.webp
-  # A theme / partial friendly param to allow templates to set image quality per-site.
-  imageQuality: 95
+  wordmark: /brand/fariszr-ink.svg
+  avatar: images/profile.webp
+  # Shown when a page without a cover is shared
+  shareImage: images/preview.jpeg
+  twitter: fareszr
+  since: 2022
 
-  footer:
-    since: 2022
-    customText: FarisZR
-
-  dateFormat:
-    published: Jan 02, 2006
-    lastUpdated: Jan 02, 2006 15:04 MST
-
-  article:
-    math: true
-    toc: true
-    readingTime: true
-    license:
-      enabled: false
-      # default: Licensed under CC BY-NC-SA 4.0
-
-  widgets:
-    homepage:
-      - type: search
-      - type: archives
-        params:
-          limit: 5
-      - type: categories
-        params:
-          limit: 10
-      - type: tag-cloud
-        params:
-          limit: 10
-    page:
-      - type: toc
-
-  opengraph:
-    twitter:
-      # Your Twitter username
-      site: fareszr
-
-      # Available values: summary, summary_large_image
-      card: summary_large_image
-
-  defaultImage:
-    opengraph:
-      enabled: true
-      local: true
-      src: images/preview.jpeg
-
-  colorScheme:
-    # Display toggle
-    toggle: true
-
-    # Available values: auto, light, dark
-    default: auto
-
-  imageProcessing:
-    cover:
-      enabled: true
-    content:
-      enabled: true
+  # Posts in these categories are listed without their cover
+  wordsOnly:
+    - quick-snippets
 
   comments:
-      enabled: true
-      provider: giscus
-
-      giscus:
-        repo: FarisZR/FarisZR.com
-        repoID: R_kgDOHyxZfA
-        category: Comments
-        categoryID: DIC_kwDOHyxZfM4CQtrc
-        mapping: title
-        lightTheme: light
-        darkTheme: dark
-        reactionsEnabled: 1
-        emitMetadata: 0
+    giscus:
+      repo: FarisZR/FarisZR.com
+      repoID: R_kgDOHyxZfA
+      category: Comments
+      categoryID: DIC_kwDOHyxZfM4CQtrc
+      mapping: title
 
 imaging:
   # Global default encoding quality Hugo uses when generating images (0-100).
@@ -339,6 +228,9 @@ markup:
     renderer:
       ## Set to true if you have HTML content inside Markdown
       unsafe: false
+    parser:
+      ## An image on its own line becomes a figure with a caption
+      wrapStandAloneImageWithinParagraph: false
   tableOfContents:
     endLevel: 4
     ordered: true

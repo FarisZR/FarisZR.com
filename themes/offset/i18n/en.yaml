@@ -1,0 +1,24 @@
+search: Search
+searchPlaceholder: Type something...
+results:
+  one: 1 post
+  other: "{{ .Count }} posts"
+noResults: Nothing found
+categories: Categories
+tags: Tags
+archives: Archives
+contents: Table of contents
+related: Related content
+updated: Last updated on
+readingTime:
+  one: 1 minute read
+  other: "{{ .Count }} minute read"
+pages:
+  one: 1 page
+  other: "{{ .Count }} pages"
+darkMode: Dark mode
+notFound: Not found
+notFoundText: This page does not exist. One of these might be what you were looking for.
+copy: Copy
+copied: Copied
+close: Close

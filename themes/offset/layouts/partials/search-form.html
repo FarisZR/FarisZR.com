@@ -1,0 +1,12 @@
+{{- /* The full search with its results: dict "page" the search page, "fromPath" true to start with the words of the address. */ -}}
+{{- $from := .fromPath -}}
+{{- with .page }}
+<form action="{{ .RelPermalink }}" class="search" role="search" data-index="{{ with .OutputFormats.Get `json` }}{{ .RelPermalink }}{{ end }}"{{ if $from }} data-from-path{{ end }}>
+    <label><span class="sr-only">{{ T "search" }}</span><input type="search" name="keyword" autocomplete="off" placeholder="{{ T `searchPlaceholder` }}"></label>
+    <button title="{{ T `search` }}" aria-label="{{ T `search` }}">{{ partial "icon.html" "search" }}</button>
+</form>
+<p class="results-count" role="status" data-one="{{ T `results` 1 }}" data-many="{{ T `results` 1234 }}" data-none="{{ T `noResults` }}"></p>
+<div class="results"></div>
+{{ $js := resources.Get "js/search.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}

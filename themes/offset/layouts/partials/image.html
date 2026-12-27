@@ -1,0 +1,16 @@
+{{- /* The <img> itself and, for a raster image in the bundle, the address of the original: { html, full } */ -}}
+{{- $src := .src }}{{ $full := "" }}{{ $size := "" }}{{ $set := "" -}}
+{{- with .page.Resources.GetMatch .src -}}
+    {{- $src = .RelPermalink -}}
+    {{- if ne .MediaType.SubType "svg" -}}
+        {{- $full = .RelPermalink -}}
+        {{- $size = printf ` width="%d" height="%d"` .Width .Height -}}
+        {{- if gt .Width 1024 -}}
+            {{- $set = printf ` srcset="%s 480w, %s 1024w, %s %dw" sizes="(max-width: 800px) 100vw, 760px"` (.Resize "480x").RelPermalink (.Resize "1024x").RelPermalink .RelPermalink .Width -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- $style := "" }}{{ with .style }}{{ $style = printf ` style="%s"` . }}{{ end -}}
+{{- $html := printf `<img src="%s"%s%s%s loading="lazy" alt="%s">` $src $set $size $style (.alt | default "" | htmlEscape) -}}
+{{- $image := dict "html" (safeHTML $html) "full" $full -}}
+{{- return $image -}}

@@ -1,0 +1,7 @@
+{{- with .Site.Menus.social }}
+<ul class="social">
+    {{- range . }}
+    <li><a href="{{ .URL }}" target="_blank" rel="me noopener" title="{{ .Name }}" aria-label="{{ .Name }}">{{ partial "icon.html" .Params.icon }}</a></li>
+    {{- end }}
+</ul>
+{{- end }}

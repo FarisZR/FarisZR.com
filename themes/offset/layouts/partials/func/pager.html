@@ -1,0 +1,10 @@
+{{- /* One pager per page, whoever asks first. The home page lists posts, a term its pages, and the taxonomies their terms. */ -}}
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+    {{- $pages = partial "func/posts.html" . -}}
+{{- else -}}
+    {{- $own := .Pages | complement .Sections -}}
+    {{- if $own }}{{ $pages = where $own "Params.hidden" "!=" true }}{{ end -}}
+{{- end -}}
+{{- $pager := .Paginate $pages -}}
+{{- return $pager -}}

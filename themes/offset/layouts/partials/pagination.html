@@ -1,0 +1,15 @@
+{{- /* First, last, and one page either side of this one. A gap becomes an ellipsis. */ -}}
+{{- $pager := partial "func/pager.html" . -}}
+{{- if gt $pager.TotalPages 1 }}
+<nav class="pagination">
+    {{- $shown := 0 -}}
+    {{- range $pager.Pagers -}}
+        {{- $n := .PageNumber -}}
+        {{- if or (eq $n 1) (eq $n $pager.TotalPages) (le (math.Abs (sub $n $pager.PageNumber)) 1) -}}
+            {{- if gt (sub $n $shown) 1 }}<span>&hellip;</span>{{ end -}}
+            {{- if eq $n $pager.PageNumber }}<span aria-current="page">{{ $n }}</span>{{ else }}<a href="{{ .URL }}">{{ $n }}</a>{{ end -}}
+            {{- $shown = $n -}}
+        {{- end -}}
+    {{- end }}
+</nav>
+{{- end }}

@@ -1,0 +1,8 @@
+{{- /* An image on its own line is a figure with its alt text as the caption. Needs
+       markup.goldmark.parser.wrapStandAloneImageWithinParagraph = false. Inside a line or a link it is only the image. */ -}}
+{{- $src := printf "%s" (.Destination | safeURL) -}}
+{{- if .IsBlock -}}
+{{ partial "figure.html" (dict "page" .Page "src" $src "alt" .PlainText) }}
+{{- else -}}
+{{ (partial "image.html" (dict "page" .Page "src" $src "alt" .PlainText)).html }}
+{{- end -}}

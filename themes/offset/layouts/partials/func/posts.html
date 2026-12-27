@@ -1,0 +1,3 @@
+{{- /* Every post of this language that is not hidden, newest first. */ -}}
+{{- $posts := where (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) "Params.hidden" "!=" true -}}
+{{- return $posts -}}

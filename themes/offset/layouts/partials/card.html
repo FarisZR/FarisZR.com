@@ -1,0 +1,15 @@
+{{- /* A post on the home page: dict "page" . "eager" true. The categories in `wordsOnly` go without their cover. */ -}}
+{{- $eager := .eager -}}
+{{- with .page -}}
+{{- $words := false -}}
+{{- range .GetTerms "categories" }}{{ if in $.page.Site.Params.wordsOnly (path.Base .RelPermalink) }}{{ $words = true }}{{ end }}{{ end -}}
+{{- $cover := partial "func/cover.html" . -}}
+<article class="card">
+    {{ if and $cover.url (not $words) }}
+    <div class="card-cover">{{ partial "cover-image.html" (dict "cover" $cover "widths" (slice 800 1600) "sizes" "(max-width: 800px) 100vw, 780px" "lazy" (not $eager)) }}</div>
+    {{ end }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ partial "meta.html" . }}
+</article>
+{{- end -}}

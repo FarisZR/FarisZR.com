@@ -1,0 +1,7 @@
+{{- $posts := slice -}}
+{{- range partial "func/posts.html" . -}}
+    {{- $post := dict "title" .Title "date" .Date "permalink" .Permalink "content" .Plain -}}
+    {{- with (partial "func/cover.html" .).resource }}{{ $post = merge $post (dict "image" (.Fill "420x236").RelPermalink) }}{{ end -}}
+    {{- $posts = $posts | append $post -}}
+{{- end -}}
+{{- jsonify $posts -}}

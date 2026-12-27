@@ -1,0 +1,31 @@
+{{- $pages := cond (or .IsHome .IsSection) .RegularPages .Pages -}}
+{{- if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end -}}
+{{- $pages = where $pages "Params.hidden" "!=" true -}}
+{{- with .Site.Config.Services.RSS.Limit }}{{ if ge . 1 }}{{ $pages = first . $pages }}{{ end }}{{ end -}}
+{{- $title := .Site.Title }}{{ if not .IsHome }}{{ $title = printf "%s on %s" .Title .Site.Title }}{{ end -}}
+{{ printf `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>{{ $title }}</title>
+        <link>{{ .Permalink }}</link>
+        <description>{{ cond .IsHome .Site.Params.description (printf "Recent posts in %s" .Title) }}</description>
+        <language>{{ .Language.Lang }}</language>
+        {{- if $pages }}
+        <lastBuildDate>{{ (index $pages.ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+        {{- end }}
+        {{- with .OutputFormats.Get "RSS" }}
+        {{ printf `<atom:link href=%q rel="self" type=%q />` .Permalink .MediaType.Type | safeHTML }}
+        {{- end }}
+        {{- range $pages }}
+        <item>
+            <title>{{ .Title }}</title>
+            <link>{{ .Permalink }}</link>
+            <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+            <guid>{{ .Permalink }}</guid>
+            {{- $body := cond (.Site.Params.rssFullContent | default false) .Content .Summary }}
+            {{- with (partial "func/cover.html" .).url }}{{ $body = printf `<img src="%s" alt="">%s` . $body }}{{ end }}
+            <description>{{ $body | transform.XMLEscape | safeHTML }}</description>
+        </item>
+        {{- end }}
+    </channel>
+</rss>

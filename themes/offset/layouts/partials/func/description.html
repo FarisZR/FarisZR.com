@@ -1,0 +1,5 @@
+{{- $text := .Site.Params.description -}}
+{{- if .Description }}{{ $text = .Description }}{{ else if .IsPage }}{{ $text = .Summary }}{{ end -}}
+{{- $text = $text | plainify | htmlUnescape | replaceRE `\s+` " " -}}
+{{- $text = strings.Trim $text " " -}}
+{{- return $text -}}

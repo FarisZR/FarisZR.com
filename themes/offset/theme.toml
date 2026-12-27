@@ -1,0 +1,10 @@
+name = "Offset"
+description = "The black, white and gold theme of fariszr.com"
+homepage = "https://fariszr.com"
+tags = ["blog", "personal", "multilingual", "rtl", "dark mode"]
+features = ["search", "archives", "comments", "table of contents", "mermaid"]
+min_version = "0.132.2"
+
+[author]
+  name = "FarisZR"
+  homepage = "https://fariszr.com"

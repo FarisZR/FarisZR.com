@@ -1,0 +1,8 @@
+{{- /* dict "cover" "widths" "sizes" "lazy" "alt" */ -}}
+{{- $lazy := .lazy }}{{ $alt := .alt }}{{ $sizes := .sizes -}}
+{{- with .cover.resource -}}
+    {{- $small := .Resize (printf "%dx" (index $.widths 0)) }}{{ $large := .Resize (printf "%dx" (index $.widths 1)) -}}
+    <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ index $.widths 0 }}w, {{ $large.RelPermalink }} {{ index $.widths 1 }}w" sizes="{{ $sizes }}" width="{{ $small.Width }}" height="{{ $small.Height }}"{{ if $lazy }} loading="lazy"{{ end }} alt="{{ $alt }}">
+{{- else -}}
+    <img src="{{ .cover.url }}"{{ if $lazy }} loading="lazy"{{ end }} alt="{{ $alt }}">
+{{- end -}}

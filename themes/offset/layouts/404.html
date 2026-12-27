@@ -1,0 +1,7 @@
+{{ define "top" }}
+    <header class="title">
+        <h1>{{ T "notFound" }}</h1>
+        <p class="lede">{{ T "notFoundText" }}</p>
+    </header>
+{{ end }}
+{{ define "main" }}{{ with partial "func/page-with-layout.html" (dict "page" . "layout" "search") }}{{ partial "search-form.html" (dict "page" . "fromPath" true) }}{{ end }}{{ end }}

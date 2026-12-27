@@ -1,0 +1,20 @@
+{{- /* The author on one side, one stream of posts, and ways to find something on the other side.
+       .top becomes a fixed panel on wide screens and stays on top on small ones. */ -}}
+{{ define "body-class" }}home{{ if (partial "func/pager.html" .).HasPrev }} home-older{{ end }}{{ end }}
+{{ define "top" }}
+    <h1 class="sr-only">{{ .Site.Title }}</h1>
+    <div class="hello">
+        {{ with .Site.Params.avatar }}{{ with resources.Get . }}{{ with .Resize "440x" }}
+        <img class="me" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Site.Title }}">
+        {{ end }}{{ end }}{{ end }}
+        <div class="hello-text">{{ .Content }}</div>
+    </div>
+    {{ partial "social.html" . }}
+{{ end }}
+{{ define "main" }}
+    <div class="stream">
+        {{ range $i, $page := (partial "func/pager.html" .).Pages }}{{ partial "card.html" (dict "page" $page "eager" (lt $i 2)) }}{{ end }}
+        {{ partial "pagination.html" . }}
+    </div>
+    <aside class="rail">{{ partial "finder.html" . }}</aside>
+{{ end }}
