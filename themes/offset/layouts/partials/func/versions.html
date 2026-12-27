@@ -1,0 +1,8 @@
+{{- /* The languages of a page for hreflang, the default language first. A page that names another site as its
+       original in `canonicalurl` is not one of them, and a page without a translation has none. */ -}}
+{{- $versions := slice -}}
+{{- if not .Params.canonicalurl -}}
+    {{- range .AllTranslations }}{{ if not .Params.canonicalurl }}{{ $versions = $versions | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if lt (len $versions) 2 }}{{ $versions = slice }}{{ end -}}
+{{- return $versions -}}

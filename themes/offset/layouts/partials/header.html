@@ -18,6 +18,7 @@
             {{- range $page.Translations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
         <a lang="{{ $lang }}" hreflang="{{ $lang }}" href="{{ $target.RelPermalink }}">{{ .Site.Params.label | default $lang }}</a>
         {{- end }}
-        <button type="button" id="scheme-toggle" title="{{ T `darkMode` }}" aria-label="{{ T `darkMode` }}">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+        {{- /* The empty attribute keeps Rybbit from counting the switch as a button click */}}
+        <button type="button" id="scheme-toggle" data-rybbit-event="" title="{{ T `darkMode` }}" aria-label="{{ T `darkMode` }}">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
     </div>
 </header>

@@ -2,6 +2,7 @@
 title: عني
 slug: about
 comments: false
+profile: true
 ---
 
 انا فارس, مهتم بالبرمجيات الحرة و المفتوحة, والحوسبة السحابية.

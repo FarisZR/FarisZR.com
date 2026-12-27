@@ -1,5 +1,7 @@
-{{- $text := .Site.Params.description -}}
-{{- if .Description }}{{ $text = .Description }}{{ else if .IsPage }}{{ $text = .Summary }}{{ end -}}
-{{- $text = $text | plainify | htmlUnescape | replaceRE `\s+` " " -}}
+{{- /* What search engines and share cards say about a page: its own description, else the start of its text. */ -}}
+{{- $text := .Description -}}
+{{- if and (not $text) (eq .Kind "term") }}{{ $text = T "termDescription" (dict "Topic" .Title "Site" .Site.Title) }}{{ end -}}
+{{- if and (not $text) .IsPage }}{{ with .Summary }}{{ $text = . | plainify | htmlUnescape | truncate 160 }}{{ end }}{{ end -}}
+{{- $text = $text | default .Site.Params.description | plainify | htmlUnescape | replaceRE `\s+` " " -}}
 {{- $text = strings.Trim $text " " -}}
 {{- return $text -}}

@@ -12,8 +12,8 @@
     }
     $("#scheme-toggle").addEventListener("click", function () {
         var scheme = root.dataset.scheme === "dark" ? "light" : "dark";
-        localStorage.setItem("scheme", scheme);
         setScheme(scheme);
+        try { localStorage.setItem("scheme", scheme); } catch (e) { /* storage is full or off: it lasts for this page */ }
     });
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
         if (!localStorage.getItem("scheme")) setScheme(e.matches ? "dark" : "light");
@@ -144,9 +144,16 @@
         script.crossOrigin = "anonymous";
         script.async = true;
         comments.appendChild(script);
-        changed.push(function (scheme) {
+        /* Before the frame is there, the script still reads the theme from its attribute. */
+        var paint = function () {
             var frame = $("iframe.giscus-frame");
-            if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme(scheme) } } }, "https://giscus.app");
+            script.dataset.theme = theme(root.dataset.scheme);
+            if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: script.dataset.theme } } }, "https://giscus.app");
+        };
+        var early = false;
+        changed.push(function () { early = true; paint(); });
+        addEventListener("message", function (e) {
+            if (e.origin === "https://giscus.app" && early) { early = false; paint(); }
         });
     }
 })();

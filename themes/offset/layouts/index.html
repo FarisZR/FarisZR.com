@@ -13,7 +13,7 @@
 {{ end }}
 {{ define "main" }}
     <div class="stream">
-        {{ range $i, $page := (partial "func/pager.html" .).Pages }}{{ partial "card.html" (dict "page" $page "eager" (lt $i 2)) }}{{ end }}
+        {{ range $i, $page := (partial "func/pager.html" .).Pages }}{{ partial "card.html" (dict "page" $page "eager" (eq $i 0)) }}{{ end }}
         {{ partial "pagination.html" . }}
     </div>
     <aside class="rail">{{ partial "finder.html" . }}</aside>

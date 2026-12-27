@@ -159,7 +159,7 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 /* Lists: the others step back when you point at one */
 .row > a { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: 13px 0; transition: opacity .25s; }
 @media (hover: hover) { .main:has(.row > a:hover) .row > a:not(:hover) { opacity: .4; } }
-.row h3 { font-size: 21px; font-weight: 530; line-height: 1.28; letter-spacing: -.024em; text-wrap: pretty; }
+.row :is(h2, h3) { font-size: 21px; font-weight: 530; line-height: 1.28; letter-spacing: -.024em; text-wrap: pretty; }
 .row time { flex: none; color: var(--muted); font: 500 13.5px/1.6 var(--mono); }
 html[lang|="ar"] .row time { font-family: var(--sans); font-size: 15px; }
 .main > .rows, .main > .chips { margin-top: 48px; }
@@ -172,6 +172,7 @@ html[lang|="ar"] .row time { font-family: var(--sans); font-size: 15px; }
 /* Search */
 .search { position: relative; display: flex; margin-top: 48px; border-bottom: 1.5px solid var(--ink); }
 .search input { width: 100%; appearance: none; height: 72px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 30px; font-weight: 500; letter-spacing: -.035em; outline: 0; }
+.search:focus-within, .find:focus-within { box-shadow: 0 1.5px 0 currentColor; }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .search label { flex: 1; min-width: 0; }
 .search button { flex: none; width: 72px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -350,7 +351,7 @@ html[lang|="ar"] :is(h1, h2, h3, h4, h5, h6, .hello p, .links strong) { line-hei
     .prose h3 { font-size: 23px; }
     .prose .highlight, .prose > pre { font-size: 13.5px; }
     .row > a { display: block; padding: 11px 0; }
-    .row h3 { font-size: 20px; }
+    .row :is(h2, h3) { font-size: 20px; }
     .year { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 44px; }
     .main > .rows, .main > .chips, .search { margin-top: 28px; }
     .search input { height: 60px; font-size: 22px; }

@@ -5,7 +5,7 @@
     {{ range (partial "func/posts.html" .).GroupByDate "2006" }}
     <section class="year" id="{{ .Key }}">
         <h2><a href="#{{ .Key }}">{{ .Key }}</a></h2>
-        <div class="rows">{{ range .Pages }}{{ partial "row.html" . }}{{ end }}</div>
+        <div class="rows">{{ range .Pages }}{{ partial "row.html" (dict "page" . "level" 3) }}{{ end }}</div>
     </section>
     {{ end }}
 {{ end }}

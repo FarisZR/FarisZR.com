@@ -21,12 +21,12 @@ languages:
 
         - identifier: projects
           name: My Projects
-          url: /projects
+          url: /projects/
           weight: 2
 
         - identifier: about
           name: About
-          url: /about
+          url: /about/
           weight: 3
 
         - identifier: harnessmark
@@ -36,12 +36,12 @@ languages:
 
         - identifier: search
           name: Search
-          url: /search
+          url: /search/
           weight: 5
 
         - identifier: archives
           name: Archives
-          url: /archives
+          url: /archives/
           weight: 6
 
       social:
@@ -75,7 +75,7 @@ languages:
 
         - identifier: RSS
           name: RSS
-          url: https://fariszr.com/en/index.xml
+          url: /index.xml
           weight: 5
           params:
             icon: rss
@@ -90,17 +90,17 @@ languages:
       main:
         - identifier: home
           name: الرئيسية
-          url: /ar
+          url: /ar/
           weight: 1
 
         - identifier: projects
           name: مشاريعي
-          url: /ar/projects
+          url: /ar/projects/
           weight: 2
 
         - identifier: about
           name: عني
-          url: /ar/about
+          url: /ar/about/
           weight: 3
 
         - identifier: harnessmark
@@ -110,12 +110,12 @@ languages:
 
         - identifier: Archives
           name: الأرشيف
-          url: /ar/archives
+          url: /ar/archives/
           weight: 5
 
         - identifier: search
           name: بحث
-          url: /ar/search
+          url: /ar/search/
           weight: 6
 
       social:
@@ -149,7 +149,7 @@ languages:
 
         - identifier: RSS
           name: RSS
-          url: https://fariszr.com/index.xml
+          url: /ar/index.xml
           weight: 5
           params:
             icon: rss

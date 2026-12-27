@@ -1,23 +1,29 @@
 {{- $title := partial "func/title.html" . -}}
 {{- $description := partial "func/description.html" . -}}
 {{- $image := partial "func/cover.html" . -}}
+{{- /* Older pages of a list have an address of their own */ -}}
+{{- $url := .Permalink }}{{ $first := true -}}
+{{- if and (not .IsPage) (ne .Kind "404") }}{{ with partial "func/pager.html" . }}{{ if .HasPrev }}{{ $url = .URL | absURL }}{{ $first = false }}{{ end }}{{ end }}{{ end -}}
 {{- $share := $image.url -}}
 {{- if not $share }}{{ with .Site.Params.shareImage }}{{ with resources.Get . }}{{ $share = .Permalink }}{{ end }}{{ end }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ .Site.Title }}">
+<meta name="robots" content="{{ if eq .Layout `search` }}noindex, follow{{ else }}max-image-preview:large{{ end }}">
 {{ with .Keywords }}<meta name="keywords" content="{{ delimit . `, ` }}">{{ end }}
-<link rel="canonical" href="{{ .Params.canonicalurl | default .Permalink }}">
+<link rel="canonical" href="{{ .Params.canonicalurl | default $url }}">
 {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}">
 {{ end -}}
-{{ if ne .Kind "404" }}{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ if and $first (ne .Kind "404") }}{{ with partial "func/versions.html" . }}{{ range . }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end }}<link rel="alternate" hreflang="x-default" href="{{ (index . 0).Permalink }}">
 {{ end }}{{ end -}}
 {{ with .Site.Params.favicon }}<link rel="icon" href="{{ . }}">{{ end }}
 
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $url }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:type" content="{{ cond .IsPage `article` `website` }}">
 {{ if .IsPage -}}
@@ -48,4 +54,5 @@
 {{ $js := resources.Get "js/main.js" | minify | fingerprint -}}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ if eq .Layout "search" }}{{ with .OutputFormats.Get "json" }}<link rel="preload" href="{{ .RelPermalink }}" as="fetch" crossorigin="anonymous">{{ end }}{{ end }}
+{{ partial "structured-data.html" (dict "page" . "description" $description "image" $share) }}
 {{ partial "hooks/head-end.html" . }}

@@ -6,6 +6,7 @@ results:
 noResults: Nothing found
 categories: Categories
 tags: Tags
+termDescription: "Posts about {{ .Topic }} on {{ .Site }}"
 archives: Archives
 contents: Table of contents
 related: Related content

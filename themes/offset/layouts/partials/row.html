@@ -1,6 +1,10 @@
+{{- /* dict "page" . "level" 2 */ -}}
+{{- $level := .level -}}
+{{- with .page -}}
 <article class="row">
     <a href="{{ .RelPermalink }}">
-        <h3>{{ .Title }}</h3>
+        {{ printf "<h%d>%s</h%d>" $level (htmlEscape .Title) $level | safeHTML }}
         {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date | time.Format .Site.Params.dateFormat }}</time>{{ end }}
     </a>
 </article>
+{{- end -}}

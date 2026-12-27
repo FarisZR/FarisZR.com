@@ -3,10 +3,15 @@
 (function () {
     var form = document.querySelector(".search"), input = form.elements.keyword;
     var count = document.querySelector(".results-count"), list = document.querySelector(".results");
-    var index;
+    var index, turn = 0;
 
     function load() {
-        index = index || fetch(form.dataset.index).then(function (answer) { return answer.json(); });
+        index = index || fetch(form.dataset.index).then(function (answer) {
+            if (!answer.ok) throw new Error(answer.status);
+            return answer.json();
+        });
+        /* The next search tries again */
+        index.catch(function () { index = null; });
         return index;
     }
 
@@ -55,12 +60,14 @@
             words.length ? address.searchParams.set("keyword", input.value.trim()) : address.searchParams.delete("keyword");
             history.replaceState(null, "", address);
         }
+        var mine = ++turn;
         if (!words.length) {
             list.replaceChildren();
             count.textContent = "";
             return;
         }
         load().then(function (posts) {
+            if (mine !== turn) return;
             var pattern = new RegExp(words.map(function (word) { return word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|"), "gi");
             var found = posts.map(function (post) {
                 var title = post.title.toLowerCase(), text = post.content.toLowerCase(), score = 0;

@@ -6,7 +6,7 @@
         {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
         {{ if in .Site.Params.mainSections .Type }}{{ partial "meta.html" . }}{{ end }}
     </header>
-    {{ if $cover.url }}<div class="cover">{{ partial "cover-image.html" (dict "cover" $cover "widths" (slice 800 1800) "sizes" "(max-width: 800px) 100vw, 640px") }}</div>{{ end }}
+    {{ if $cover.url }}<div class="cover">{{ partial "cover-image.html" (dict "cover" $cover "widths" (slice 800 1800) "sizes" "(max-width: 800px) 100vw, 640px" "alt" .Title) }}</div>{{ end }}
 </div>
 {{ end }}
 {{ define "main" }}
@@ -38,7 +38,7 @@
     {{ with where (.Site.RegularPages.Related .) "Params.hidden" "!=" true | first 5 }}
     <aside class="related">
         <h2>{{ T "related" }}</h2>
-        <div class="rows">{{ range . }}{{ partial "row.html" . }}{{ end }}</div>
+        <div class="rows">{{ range . }}{{ partial "row.html" (dict "page" . "level" 3) }}{{ end }}</div>
     </aside>
     {{ end }}
     {{ if ne .Params.comments false }}{{ partial "comments.html" . }}{{ end }}

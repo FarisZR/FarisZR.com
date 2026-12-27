@@ -8,6 +8,6 @@
     </header>
 {{ end }}
 {{ define "main" }}
-    <section class="rows">{{ range (partial "func/pager.html" .).Pages }}{{ partial "row.html" . }}{{ end }}</section>
+    <section class="rows">{{ range (partial "func/pager.html" .).Pages }}{{ partial "row.html" (dict "page" . "level" 2) }}{{ end }}</section>
     {{ partial "pagination.html" . }}
 {{ end }}

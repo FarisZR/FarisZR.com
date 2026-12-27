@@ -6,6 +6,7 @@ results:
 noResults: لا توجد نتائج
 categories: التصنيفات
 tags: الوسوم
+termDescription: "مواضيع عن {{ .Topic }} على {{ .Site }}"
 archives: الأرشيف
 contents: المحتويات
 related: مواضيع ذات صلة

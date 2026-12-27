@@ -1,0 +1,29 @@
+{{- /* schema.org data: who writes here, and what each post is. dict "page" "description" "image" */ -}}
+{{- $description := .description }}{{ $image := .image -}}
+{{- with .page -}}
+{{- $home := .Site.Home.Permalink -}}
+{{- $root := (index .Site.Home.AllTranslations 0).Permalink -}}
+{{- $profiles := slice -}}
+{{- range .Site.Menus.social }}{{ if ne .Params.icon "rss" }}{{ $profiles = $profiles | append .URL }}{{ end }}{{ end -}}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#person" $root) "name" .Site.Title "url" $root "sameAs" $profiles -}}
+{{- with .Site.Params.avatar }}{{ with resources.Get . }}{{ $person = merge $person (dict "image" (.Resize "440x").Permalink) }}{{ end }}{{ end -}}
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+    {{- $graph = slice (dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" .Site.Title "description" $description "inLanguage" .Language.Lang "publisher" (dict "@id" (printf "%s#person" $root))) $person -}}
+{{- else if and .IsPage (in .Site.Params.mainSections .Type) -}}
+    {{- $url := .Params.canonicalurl | default .Permalink -}}
+    {{- $post := dict "@type" "BlogPosting" "headline" .Title "description" $description "url" $url "mainEntityOfPage" $url "inLanguage" .Language.Lang "author" $person "publisher" (dict "@id" (printf "%s#person" $root)) -}}
+    {{- with $image }}{{ $post = merge $post (dict "image" .) }}{{ end -}}
+    {{- with .Params.tags }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end -}}
+    {{- if not .Date.IsZero }}{{ $post = merge $post (dict "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) }}{{ end -}}
+    {{- $trail := slice (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" $home) -}}
+    {{- range first 1 (.GetTerms "categories") }}{{ $trail = $trail | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end -}}
+    {{- $trail = $trail | append (dict "@type" "ListItem" "position" (add (len $trail) 1) "name" .Title "item" .Permalink) -}}
+    {{- $graph = slice $post (dict "@type" "BreadcrumbList" "itemListElement" $trail) -}}
+{{- else if .Params.profile -}}
+    {{- $graph = slice (dict "@type" "ProfilePage" "url" .Permalink "name" .Title "inLanguage" .Language.Lang "mainEntity" (merge $person (dict "description" $description))) -}}
+{{- end -}}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end -}}
+{{- end -}}

@@ -54,6 +54,8 @@ markup:
 
 - `layout: search` with `outputs: [html, json]` makes the search page.
 - `layout: archives` makes the archives.
+- `profile: true` tells search engines that a page is about the author.
+- `canonicalurl` names the original of a post published elsewhere first. Search engines are sent there, and the post is left out of the sitemap.
 - `hidden: true` keeps a post out of the lists and RSS. Its address still works.
 - `comments: false` and `toc: false` turn the comments and the table of contents off for a page.
 - `links` (a list of `title`, `description`, `website`, `image`) adds a list of links under a page, as on the projects page.
@@ -61,6 +63,10 @@ markup:
 ## Adding to the `<head>`
 
 Create `layouts/partials/hooks/head-end.html` in the site. This site keeps its analytics there.
+
+## Search engines
+
+Every page has a canonical address, share cards, links to its other languages and a description. A page without a `description` uses the first 160 characters of its text, so writing one is better. Posts carry `BlogPosting` and breadcrumb data, and the home page names the author with the profiles of the `social` menu.
 
 ## Images
 
