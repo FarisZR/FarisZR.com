@@ -1,6 +1,7 @@
 ---
 title: Nginx proxy manager اسهل طريقه من اجل عمل webserver مخصص
   للحاويات(docker/podman)
+slug: nginx-proxy-manager-اسهل-طريقه-من-اجل-عمل-webserver-مخصص-للحاوياتdocker-podman
 tags:
   - docker
   - docker compose
