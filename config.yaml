@@ -183,10 +183,6 @@ params:
   twitter: fareszr
   since: 2022
 
-  # Posts in these categories are listed without their cover
-  wordsOnly:
-    - quick-snippets
-
   comments:
     giscus:
       repo: FarisZR/FarisZR.com

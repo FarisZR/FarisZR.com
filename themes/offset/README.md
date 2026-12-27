@@ -30,7 +30,6 @@ Site `params`:
 | `twitter` | Handle for share cards |
 | `since` | First year in the footer |
 | `rssFullContent` | Whole posts in RSS instead of summaries |
-| `wordsOnly` | Categories whose posts are listed without a cover |
 | `comments.giscus` | `repo`, `repoID`, `category`, `categoryID`, `mapping` |
 
 Language `params`: `label` (name in the language switch), `dateFormat`, `description`.

@@ -90,10 +90,11 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 .hello p a:hover { text-decoration-color: #fff; }
 .me { display: block; width: 132px; }
 .main:has(> .stream) { padding-top: 40px; }
-.stream { display: grid; grid-template-columns: minmax(0, 1fr); gap: 68px; max-width: 780px; }
+.stream { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 780px; }
 .rail { display: none; }
 
 .card { position: relative; }
+.card + .card { padding-top: 56px; border-top: 1px solid var(--rule); }
 .card-cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-cover + h2 { margin-top: 22px; }
 .card h2 { font-size: 34px; font-weight: 580; line-height: 1.08; letter-spacing: -.042em; text-wrap: pretty; }
@@ -335,7 +336,8 @@ html[lang|="ar"] :is(h1, h2, h3, h4, h5, h6, .hello p, .links strong) { line-hei
     .hello p:first-child { font-size: 30px; }
     .me { width: 104px; }
     .main:has(> .stream) { padding-top: 20px; }
-    .stream { gap: 48px; }
+    .stream { gap: 40px; }
+    .card + .card { padding-top: 40px; }
     .card-cover + h2 { margin-top: 16px; }
     .card h2 { font-size: 28px; }
     .card p { font-size: 17px; margin-top: 10px; }
