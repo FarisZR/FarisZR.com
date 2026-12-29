@@ -40,7 +40,7 @@ I tested six models, including Claude Opus 5.5 and GPT 6.2 Sol, the frontier mod
 
 [![](https://github.com/user-attachments/assets/6da4a642-a564-4524-874d-6041a36a6b43)](https://github.com/FarisZR/knocker)
 
-Knocker is a self-hosted, knock-based access control service for homelabs. An authenticated request temporarily whitelists your IP, letting you keep services private without requiring a VPN client on every device.
+[Knocker](https://knocker.fariszr.com/) is a self-hosted, knock-based access control service for homelabs. An authenticated request temporarily whitelists your IP, letting you keep services private without requiring a VPN client on every device.
 
 It can protect HTTP services through a reverse proxy such as Caddy, or enforce access at the firewall level through its FirewallD integration. It also supports IPv4 and IPv6, configurable per-key TTLs, remote IP/CIDR whitelisting, and clients for the web, CLI, GNOME, and Android.
 

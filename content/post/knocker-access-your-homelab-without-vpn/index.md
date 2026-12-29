@@ -19,7 +19,7 @@ description: Knocker is a knock-based access control system that lets you whitel
 
 I have a homelab, but accessing it from outside my home network was always a pain. I didn't want to deal with the hassle of setting up VPNs on every device just to watch something on Jellyfin, so I built Knocker!
 
-It's a knock-based access control service for your homelab that actually works with mobile apps, with clients on most platforms used by homelabbers.
+[Knocker](https://knocker.fariszr.com/) is a knock-based access control service for your homelab that actually works with mobile apps, with clients on most platforms used by homelabbers.
 
 <!-- markdownlint-disable MD033 -->
 {{< video src="knocker-video.webm" autoplay="true" poster="./.png" >}}
@@ -231,12 +231,10 @@ I designed them to get out of the way as much as possible.
 
 ![Knocker-Web](knocker-web.webp)
 
-Knocker Web is a web client built with Vite.
+[Knocker Web](https://knocker.fariszr.com/web/) is a web client built with Vite.
 It's fully static and can be installed as a PWA. It's meant to be the primary client, as it works basically everywhere.
 
-What makes it really convenient is the "knock on reload" feature.
-You just open the site and that's it; you don't care what happens after that.
-It's especially useful when used as a PWA, as it means it will perform a knock when opened.
+What makes it really convenient is **Auto-knock on page load**. Once you’ve saved a connection and enabled it, opening the installed web app sends a knock. You can still browse the [Knocker client options](https://knocker.fariszr.com/#clients) without renewing access.
 
 ### Knocker-CLI
 
